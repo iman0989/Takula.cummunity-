@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head >
+<title>Event Delegation Example</title> <link rel="stylesheet" href="style.css" >
+
+</head>
+<style>
+    ul {
+cursor: pointer;
+    }
+li{
+    display: inline-block; margin-right: 10px;
+   padding: 5px;
+   background-color: #eee;
+}
+li:hover {
+    background-color: #ddd;
+}
+
+</style>
+<body>
+<ul id="parentList">
+<li>Item 1</li> 
+<li>Item 2</li>
+<li>Item 3</li>
+ <li>Item 4</li>
+</ul>
+<script>
+    const parentList = document.getElementById ("parentList");
+// Event delegation using a single event listener on the parent element
+parentList. addEventListener("click", function (event) {
+if(event.target.tagName ==="LI"){
+    alert ("Clicked on: " + event. target.innerText);
+}
+});
+
+</script>
+<script src="../bootstrap.bundle.min.js"></script>
+</body>
+</html>
